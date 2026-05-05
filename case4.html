@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Δήλωση Check-in/Check-out – Radical</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(90deg, #b30000, #e60000);
+        padding: 30px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 500px;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 30px 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .shift-card {
+        background-color: #fef4f4;
+        border: 2px solid #e60000;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 30px;
+        text-align: left;
+    }
+
+    .shift-card h2 {
+        color: #cc0000;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 20px;
+        border-bottom: 1px solid #ffcccc;
+        padding-bottom: 10px;
+    }
+
+    .shift-detail {
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+    .shift-detail strong {
+        color: #555;
+    }
+
+    .action-btn {
+        width: 100%;
+        padding: 20px;
+        font-size: 20px;
+        border-radius: 50px; 
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        transition: 0.3s;
+        margin-bottom: 15px;
+        color: white;
+    }
+
+    .btn-checkin {
+        background-color: #28a745;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+    }
+    .btn-checkin:hover { background-color: #218838; transform: translateY(-2px); }
+
+    .btn-checkout {
+        background-color: #cc0000; 
+        box-shadow: 0 4px 15px rgba(204, 0, 0, 0.4);
+        display: none;
+    }
+    .btn-checkout:hover { background-color: #a80000; transform: translateY(-2px); }
+
+    .status-msg {
+        display: none;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    .status-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .status-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    .delay-box {
+        display: none;
+        background-color: #fff3cd;
+        border: 1px solid #ffeeba;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+    .delay-box textarea {
+        width: 100%;
+        height: 60px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        padding: 8px;
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+    }
+    .delay-submit {
+        background-color: #ffc107;
+        color: #333;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .dev-panel {
+        background: #eee;
+        padding: 10px;
+        font-size: 12px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #777;
+        font-size: 13px;
+        padding-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Δήλωση Check-in/Check-out</h1>
+</header>
+
+<div class="container">
+
+    <div class="dev-panel">
+        <label><input type="checkbox" id="simOffline"> 1α. Προσομοίωση Offline</label>
+        <label><input type="checkbox" id="simLate"> 2α. Προσομοίωση Καθυστέρησης >15'</label>
+    </div>
+
+    <div id="errorMsg" class="status-msg status-error">
+        Σφάλμα Δικτύου: Δεν υπάρχει σύνδεση στο ίντερνετ. Παρακαλώ προσπαθήστε ξανά.
+    </div>
+    <div id="successMsg" class="status-msg status-success"></div>
+
+    <div class="shift-card" id="shiftCard">
+        <h2>Σημερινή Βάρδια</h2>
+        <div class="shift-detail"><strong>Ενέργεια:</strong> Sampling Καφέ (ΑΒ Βασιλόπουλος)</div>
+        <div class="shift-detail"><strong>Τοποθεσία:</strong> Λεωφ. Βουλιαγμένης 43, Γλυφάδα</div>
+        <div class="shift-detail"><strong>Ωράριο:</strong> 10:00 - 14:00</div>
+    </div>
+
+    <div class="delay-box" id="delayBox">
+        <strong style="color: #856404;"> Εντοπίστηκε Καθυστέρηση > 15 λεπτών</strong>
+        <p style="font-size: 14px; margin: 5px 0; color: #856404;">Παρακαλώ καταχωρήστε αιτιολογία για την καθυστέρηση:</p>
+        <textarea id="delayReason" placeholder="Π.χ. Αυξημένη κίνηση στους δρόμους..."></textarea>
+        <button class="delay-submit" onclick="submitDelay()">Υποβολή & Check-in</button>
+    </div>
+
+    <button class="action-btn btn-checkin" id="btnCheckIn" onclick="handleCheckIn()">📍 Κάνε Check-in</button>
+    <button class="action-btn btn-checkout" id="btnCheckOut" onclick="handleCheckOut()">🏃 Κάνε Check-out</button>
+
+    <div style="margin-top: 15px;">
+        <a href="index.html" style="color: #cc0000; text-decoration: none; font-size: 14px;">Επιστροφή στην Αρχική</a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Radical – Πληροφοριακό Σύστημα Προωθητικών Ενεργειών
+</footer>
+
+<script>
+    const btnCheckIn = document.getElementById("btnCheckIn");
+    const btnCheckOut = document.getElementById("btnCheckOut");
+    const errorMsg = document.getElementById("errorMsg");
+    const successMsg = document.getElementById("successMsg");
+    const delayBox = document.getElementById("delayBox");
+    const shiftCard = document.getElementById("shiftCard");
+
+    function handleCheckIn() {
+        const isOffline = document.getElementById("simOffline").checked;
+        const isLate = document.getElementById("simLate").checked;
+
+        if (isOffline) {
+            errorMsg.style.display = "block";
+            successMsg.style.display = "none";
+            return; 
+        }
+        errorMsg.style.display = "none";
+
+        if (isLate) {
+            btnCheckIn.style.display = "none";
+            delayBox.style.display = "block";
+            return;
+        }
+
+        completeCheckIn("Επιτυχές Check-in! Η ώρα και η τοποθεσία καταγράφηκαν.");
+    }
+
+    function completeCheckIn(message) {
+        delayBox.style.display = "none";
+        btnCheckIn.style.display = "none";
+        
+        successMsg.innerHTML = "✔ " + message;
+        successMsg.style.display = "block";
+        
+        shiftCard.style.opacity = "0.6";
+        btnCheckOut.style.display = "block";
+    }
+
+    function submitDelay() {
+        const reason = document.getElementById("delayReason").value;
+        if(reason.trim() === "") {
+            alert("Παρακαλώ γράψτε μια σύντομη αιτιολογία.");
+            return;
+        }
+        completeCheckIn("Το Check-in ολοκληρώθηκε με καθυστέρηση. Ο Υπεύθυνος Συντονισμού ενημερώθηκε.");
+    }
+
+    function handleCheckOut() {
+        const isOffline = document.getElementById("simOffline").checked;
+
+        if (isOffline) {
+            successMsg.style.display = "none";
+            errorMsg.style.display = "block";
+            return;
+        }
+        
+        errorMsg.style.display = "none";
+        btnCheckOut.style.display = "none";
+        
+        successMsg.innerHTML = "Η βάρδια ολοκληρώθηκε (Check-out). Ο Υπεύθυνος ενημερώθηκε.";
+        successMsg.style.backgroundColor = "#cce5ff";
+        successMsg.style.color = "#004085";
+        successMsg.style.borderColor = "#b8daff";
+    }
+</script>
+
+</body>
+</html>

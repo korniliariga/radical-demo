@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Δημιουργία Εβδομαδιαίου Προγράμματος – Radical</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(90deg, #b30000, #e60000);
+        padding: 40px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #cc0000;
+        margin-bottom: 10px;
+    }
+
+    p.subtitle {
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+    }
+
+    th, td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f9f9f9;
+        font-weight: 600;
+        color: #333;
+    }
+
+    tr:hover {
+        background-color: #fef4f4;
+    }
+
+    select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+    }
+
+    .info-box {
+        background-color: #e6f2ff;
+        color: #004085;
+        padding: 15px;
+        border-left: 5px solid #0056b3;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .error-box {
+        display: none;
+        background-color: #ffe6e6;
+        color: #b30000;
+        padding: 15px;
+        border-left: 5px solid #cc0000;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    button {
+        background-color: #cc0000;
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+        width: 100%;
+        font-weight: 600;
+    }
+
+    button:hover {
+        background-color: #a80000;
+        transform: translateY(-2px);
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #777;
+        font-size: 14px;
+        padding-bottom: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+        thead tr {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+        tr { border: 1px solid #ccc; margin-bottom: 15px; border-radius: 8px; padding: 10px;}
+        td {
+            border: none;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50%;
+        }
+        td:before {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 45%;
+            padding-right: 10px;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        td:nth-of-type(1):before { content: "Ημερομηνία"; }
+        td:nth-of-type(2):before { content: "Σημείο / Πελάτης"; }
+        td:nth-of-type(3):before { content: "Ωράριο"; }
+        td:nth-of-type(4):before { content: "Ανάθεση (Διαθέσιμοι)"; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Δημιουργία Εβδομαδιαίου Προγράμματος</h1>
+</header>
+
+<div class="container">
+    <div id="errorBox" class="error-box">
+        Παρακαλώ αναθέστε εργαζόμενο σε όλες τις εκκρεμείς βάρδιες πριν την οριστικοποίηση.
+    </div>
+
+    <h2>Εβδομαδιαίο Πλάνο</h2>
+    <p class="subtitle">Συνδυάστε τα εκκρεμή αιτήματα πελατών με τη διαθεσιμότητα των εργαζομένων.</p>
+
+    <div class="info-box">
+        <strong>ℹ️ Σημείωση Συστήματος:</strong> Οι ανάγκες σε οχήματα για εκτός περιοχής δρομολόγια θα υπολογιστούν και θα σταλούν αυτόματα στην Εταιρεία Οχημάτων μετά την οριστικοποίηση.
+    </div>
+
+    <form id="scheduleForm">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ημερομηνία</th>
+                    <th>Σημείο / Πελάτης</th>
+                    <th>Ωράριο</th>
+                    <th>Ανάθεση (Διαθέσιμοι)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Γραμμή 1 -->
+                <tr>
+                    <td>Δευ, 18/05/2026</td>
+                    <td>Σκλαβενίτης Χαλάνδρι (Promo Νέου Χυμού)</td>
+                    <td>10:00 - 14:00</td>
+                    <td>
+                        <select class="worker-select" required>
+                            <option value="">Επιλέξτε Εργαζόμενο...</option>
+                            <option value="emp1">Μαρία Παπαδοπούλου</option>
+                            <option value="emp2">Γιώργος Αντωνίου</option>
+                            <option value="emp3">Ελένη Μιχαήλ</option>
+                        </select>
+                    </td>
+                </tr>
+                <!-- Γραμμή 2 -->
+                <tr>
+                    <td>Τρι, 19/05/2026</td>
+                    <td>ΑΒ Βασιλόπουλος Γλυφάδα (Sampling Καφέ)</td>
+                    <td>17:00 - 21:00</td>
+                    <td>
+                        <select class="worker-select" required>
+                            <option value="">Επιλέξτε Εργαζόμενο...</option>
+                            <option value="emp4">Κώστας Δημητρίου</option>
+                            <option value="emp1">Μαρία Παπαδοπούλου</option>
+                        </select>
+                    </td>
+                </tr>
+                <!-- Γραμμή 3 -->
+                <tr>
+                    <td>Τετ, 20/05/2026</td>
+                    <td>MyMarket Περιστέρι (Έρευνα & Δείγματα)</td>
+                    <td>09:00 - 17:00</td>
+                    <td>
+                        <select class="worker-select" required>
+                            <option value="">Επιλέξτε Εργαζόμενο...</option>
+                            <option value="emp2">Γιώργος Αντωνίου</option>
+                            <option value="emp5">Άννα Λύτρα</option>
+                        </select>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <button type="submit">Οριστικοποίηση & Αυτόματη Αποστολή</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 Radical – Πληροφοριακό Σύστημα Προωθητικών Ενεργειών
+</footer>
+
+<script>
+document.getElementById("scheduleForm").addEventListener("submit", function(e) {
+    e.preventDefault(); 
+    
+    const selects = document.querySelectorAll('.worker-select');
+    let allAssigned = true;
+
+    selects.forEach(select => {
+        if (select.value === "") {
+            allAssigned = false;
+        }
+    });
+
+    if (!allAssigned) {
+        document.getElementById("errorBox").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+        document.getElementById("errorBox").style.display = "none";
+        
+        alert("Το πρόγραμμα οριστικοποιήθηκε επιτυχώς!\n\n✔ Στάλθηκαν ειδοποιήσεις στους Εργαζόμενους.\n✔ Στάλθηκε αίτημα δέσμευσης στην Εταιρεία Οχημάτων.\n✔ Ενημερώθηκαν τα τμήματα Logistics και HR.");
+        
+    }
+});
+</script>
+
+</body>
+</html>

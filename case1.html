@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Υποβολή Αιτήματος Ενέργειας – Radical</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(90deg, #b30000, #e60000);
+        padding: 40px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #cc0000;
+        margin-bottom: 20px;
+    }
+
+    form {
+        display: grid;
+        gap: 20px;
+    }
+
+    label {
+        font-weight: 600;
+        text-align: left;
+    }
+
+    input[type="text"], input[type="date"], input[type="time"], textarea, select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        font-family: 'Poppins', sans-serif; 
+        box-sizing: border-box; 
+    }
+
+    ::placeholder {
+        font-family: 'Poppins', sans-serif;
+        font-size: 16px;
+        color: #888;
+    }
+
+    textarea {
+        resize: vertical;
+        height: 100px;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        width: auto;
+        margin: 0 10px 0 0;
+        transform: scale(1.2);
+    }
+
+    button {
+        background-color: #cc0000;
+        color: white;
+        border: none;
+        padding: 15px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    button:hover {
+        background-color: #a80000;
+        transform: translateY(-2px);
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #777;
+        font-size: 14px;
+        padding-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Υποβολή Αιτήματος Ενέργειας</h1>
+</header>
+
+<div class="container">
+    <div id="errorBox" style="
+    display:none;
+    background-color:#ffe6e6;
+    color:#b30000;
+    padding:15px;
+    border-left:5px solid #cc0000;
+    border-radius:6px;
+    margin-bottom:20px;
+    font-weight:600;
+    ">
+    Παρακαλώ συμπληρώστε όλα τα υποχρεωτικά πεδία και επιλέξτε εξοπλισμό.
+    </div>
+
+    <h2>Στοιχεία Αιτήματος</h2>
+    <form id="requestForm">
+        <label for="title">Όνομα Ενέργειας:</label>
+        <input type="text" id="title" name="title" placeholder="Π.χ. Προώθηση νέου προϊόντος" required>
+
+        <label for="description">Περιγραφή:</label>
+        <textarea id="description" name="description" placeholder="Περιγράψτε συνοπτικά την ενέργεια..." required></textarea>
+
+        <label for="start">Ημερομηνία Έναρξης:</label>
+        <!-- Χρήση onfocus για να δείχνει "ηη/μμ/εεεε" όταν είναι άδειο -->
+        <input type="text" id="start" name="start" placeholder="ηη/μμ/εεεε" onfocus="(this.type='date')" onblur="(this.type=this.value?'date':'text')" required>
+
+        <label for="end">Ημερομηνία Λήξης:</label>
+        <input type="text" id="end" name="end" placeholder="ηη/μμ/εεεε" onfocus="(this.type='date')" onblur="(this.type=this.value?'date':'text')" required>
+
+        <label for="start_time">Ώρα Έναρξης:</label>
+        <input type="time" id="start_time" name="start_time" required>
+
+        <label for="end_time">Ώρα Λήξης:</label>
+        <input type="time" id="end_time" name="end_time" required>
+
+        <label for="location">Περιοχή / Σημείο Λιανικής:</label>
+        <input type="text" id="location" name="location" placeholder="Π.χ. Αθήνα, Θεσσαλονίκη..." required>
+
+        <label for="contact">Υπεύθυνος Επικοινωνίας:</label>
+        <input type="text" id="contact" name="contact" placeholder="Π.χ. Μαρία Παπαδοπούλου" required>
+
+        <label for="category">Κατηγορία Προϊόντος:</label>
+        <select id="category" name="category" required>
+            <option value="">Επιλέξτε...</option>
+            <option value="food">Τρόφιμα</option>
+            <option value="beverages">Ποτά</option>
+            <option value="cosmetics">Καλλυντικά</option>
+            <option value="tobacco">Καπνικά</option>
+            <option value="other">Άλλο</option>
+        </select>
+        
+        <label>Απαιτούμενος Εξοπλισμός:</label>
+
+        <div style="
+             display: grid;
+             grid-template-columns: repeat(2, 1fr);
+             gap: 15px 20px;
+             margin-bottom: 10px;
+        ">
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="stand"> Stand Προβολής</label>
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="tablet"> Tablet</label>
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="samples"> Δείγματα Προϊόντων</label>
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="uniform"> Εταιρική Ενδυμασία</label>
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="flyers"> Φυλλάδια</label>
+            <label class="checkbox-label"><input type="checkbox" name="equipment" value="other"> Άλλο</label>
+        </div>
+
+        <button type="submit">Υποβολή Αιτήματος</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 Radical – Πληροφοριακό Σύστημα Προωθητικών Ενεργειών
+</footer>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit", function(e) {
+    const requiredFields = [
+        "title",
+        "description",
+        "start",
+        "end",
+        "start_time",
+        "end_time",
+        "location",
+        "contact",
+        "category"
+    ];
+
+    let valid = true;
+
+    requiredFields.forEach(id => {
+        const field = document.getElementById(id);
+        if (!field || field.value.trim() === "") {
+            valid = false;
+        }
+    });
+
+    const equipmentChecked = document.querySelectorAll('input[name="equipment"]:checked').length > 0;
+    if (!equipmentChecked) {
+        valid = false;
+    }
+
+    if (!valid) {
+        e.preventDefault();
+        document.getElementById("errorBox").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+        document.getElementById("errorBox").style.display = "none";
+        alert("Το αίτημά σας υποβλήθηκε επιτυχώς!");
+    }
+});
+</script>
+
+</body>
+</html>

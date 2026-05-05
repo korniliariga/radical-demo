@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Δήλωση Εβδομαδιαίας Διαθεσιμότητας – Radical</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f7f7f7;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    header {
+        background: linear-gradient(90deg, #b30000, #e60000);
+        padding: 40px 20px;
+        color: white;
+        text-align: center;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 36px;
+        font-weight: 600;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 50px auto;
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #cc0000;
+        margin-bottom: 10px;
+    }
+
+    p.subtitle {
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    form {
+        display: grid;
+        gap: 15px;
+    }
+
+    label {
+        font-weight: 600;
+        text-align: left;
+    }
+
+    input[type="text"], input[type="date"], input[type="time"], textarea, select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+        font-family: 'Poppins', sans-serif;
+        box-sizing: border-box;
+    }
+
+    .day-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: #fafafa;
+        transition: 0.2s;
+    }
+
+    .day-row:hover {
+        border-color: #cc0000;
+        background-color: #fff;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        cursor: pointer;
+        width: 150px;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+        width: auto;
+        margin: 0 10px 0 0;
+        transform: scale(1.3);
+    }
+
+    .time-group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-grow: 1;
+        justify-content: flex-end;
+    }
+
+    .time-group span {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .time-inputs {
+        display: none; 
+        align-items: center;
+        gap: 10px;
+    }
+
+    button {
+        background-color: #cc0000;
+        color: white;
+        border: none;
+        padding: 15px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: 'Poppins', sans-serif;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background-color: #a80000;
+        transform: translateY(-2px);
+    }
+
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        color: #777;
+        font-size: 14px;
+        padding-bottom: 20px;
+    }
+
+    @media (max-width: 600px) {
+        .day-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        .time-group {
+            width: 100%;
+        }
+        .time-inputs {
+            width: 100%;
+            justify-content: space-between;
+        }
+        .time-inputs input[type="time"] {
+            width: 45%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Δήλωση Εβδομαδιαίας Διαθεσιμότητας</h1>
+</header>
+
+<div class="container">
+    <h2>Επόμενη Εβδομάδα</h2>
+    <p class="subtitle">Επιλέξτε τις ημέρες και ώρες που είστε διαθέσιμοι προς εργασία.</p>
+
+    <form id="availabilityForm">
+        
+        <!-- Δευτέρα -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Monday" onclick="toggleTime(this, 'time_mon')"> Δευτέρα
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_mon">
+                    <span>Από:</span> <input type="time" name="start_mon">
+                    <span>Έως:</span> <input type="time" name="end_mon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Τρίτη -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Tuesday" onclick="toggleTime(this, 'time_tue')"> Τρίτη
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_tue">
+                    <span>Από:</span> <input type="time" name="start_tue">
+                    <span>Έως:</span> <input type="time" name="end_tue">
+                </div>
+            </div>
+        </div>
+
+        <!-- Τετάρτη -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Wednesday" onclick="toggleTime(this, 'time_wed')"> Τετάρτη
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_wed">
+                    <span>Από:</span> <input type="time" name="start_wed">
+                    <span>Έως:</span> <input type="time" name="end_wed">
+                </div>
+            </div>
+        </div>
+
+        <!-- Πέμπτη -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Thursday" onclick="toggleTime(this, 'time_thu')"> Πέμπτη
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_thu">
+                    <span>Από:</span> <input type="time" name="start_thu">
+                    <span>Έως:</span> <input type="time" name="end_thu">
+                </div>
+            </div>
+        </div>
+
+        <!-- Παρασκευή -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Friday" onclick="toggleTime(this, 'time_fri')"> Παρασκευή
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_fri">
+                    <span>Από:</span> <input type="time" name="start_fri">
+                    <span>Έως:</span> <input type="time" name="end_fri">
+                </div>
+            </div>
+        </div>
+
+        <!-- Σάββατο -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Saturday" onclick="toggleTime(this, 'time_sat')"> Σάββατο
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_sat">
+                    <span>Από:</span> <input type="time" name="start_sat">
+                    <span>Έως:</span> <input type="time" name="end_sat">
+                </div>
+            </div>
+        </div>
+
+        <!-- Κυριακή -->
+        <div class="day-row">
+            <label class="checkbox-label">
+                <input type="checkbox" name="days" value="Sunday" onclick="toggleTime(this, 'time_sun')"> Κυριακή
+            </label>
+            <div class="time-group">
+                <div class="time-inputs" id="time_sun">
+                    <span>Από:</span> <input type="time" name="start_sun">
+                    <span>Έως:</span> <input type="time" name="end_sun">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit">Υποβολή Διαθεσιμότητας</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 Radical – Πληροφοριακό Σύστημα Προωθητικών Ενεργειών
+</footer>
+
+<script>
+function toggleTime(checkbox, timeDivId) {
+    const timeDiv = document.getElementById(timeDivId);
+    if (checkbox.checked) {
+        timeDiv.style.display = "flex";
+        timeDiv.querySelectorAll('input').forEach(input => input.required = true);
+    } else {
+        timeDiv.style.display = "none";
+        timeDiv.querySelectorAll('input').forEach(input => {
+            input.required = false;
+            input.value = "";
+        });
+    }
+}
+
+document.getElementById("availabilityForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const checkedDays = document.querySelectorAll('input[name="days"]:checked').length;
+
+    if (checkedDays === 0) {
+        const confirmEmpty = confirm("Είστε σίγουροι ότι δεν είστε διαθέσιμοι καμία ημέρα;");
+        
+        if (confirmEmpty) {
+            alert("Η μηδενική διαθεσιμότητά σας καταχωρήθηκε στο σύστημα.");
+        }
+    } else {
+        alert("Τα δεδομένα ελέγχθηκαν. Η διαθεσιμότητά σας αποθηκεύτηκε επιτυχώς!");
+    }
+});
+</script>
+
+</body>
+</html>
